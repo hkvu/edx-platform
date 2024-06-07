@@ -14,6 +14,7 @@ from .views import (
     EnrollmentUserRolesView,
     EnrollmentView,
     UnenrollmentView,
+    EnrollmentUserProfileView,
 )
 
 urlpatterns = [
@@ -27,6 +28,7 @@ urlpatterns = [
     re_path(rf"^enrollment/{settings.COURSE_ID_PATTERN}$", EnrollmentView.as_view(), name="courseenrollment"),
     path("enrollment", EnrollmentListView.as_view(), name="courseenrollments"),
     re_path(r"^enrollments/?$", CourseEnrollmentsApiListView.as_view(), name="courseenrollmentsapilist"),
+    re_path(r"^user_profile/", EnrollmentUserProfileView.as_view(), name="courseenrollmentsuserprofile"),
     re_path(
         rf"^course/{settings.COURSE_ID_PATTERN}$", EnrollmentCourseDetailView.as_view(), name="courseenrollmentdetails"
     ),
