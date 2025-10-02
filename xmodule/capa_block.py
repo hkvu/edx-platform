@@ -188,6 +188,7 @@ class ProblemBlock(
         scope=Scope.settings,
         values=[  
             {"display_name": _("Vibrant"), "value": "vibrant"},
+            {"display_name": _("Amber"), "value": "amber"},
             {"display_name": _("Custom"), "value": "custom"},
             {"display_name": _("None"), "value": None},
         ]
