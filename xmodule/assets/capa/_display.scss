@@ -488,9 +488,10 @@ div.amber {
         height: 100%;
       }
 
-      &:focus{
-	border-color: oklch(87.9% 0.169 91.605);
-	background-color: oklch(92.4% 0.12 95.746);
+      &:focus,
+      &:active{
+	border-color: oklch(87.9% 0.169 91.605) !important;
+	background-color: oklch(92.4% 0.12 95.746) !important;
       }
     }
   }
