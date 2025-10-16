@@ -111,7 +111,6 @@ class CourseEnrollmentsApiListSerializer(CourseEnrollmentSerializer):
     class Meta(CourseEnrollmentSerializer.Meta):
         fields = CourseEnrollmentSerializer.Meta.fields + ('course_id', )
 
-
 class CourseEnrollmentUserProfileSerializer(serializers.ModelSerializer):
     """
        Serializes CourseEnrollmentUserProfile models
@@ -121,6 +120,31 @@ class CourseEnrollmentUserProfileSerializer(serializers.ModelSerializer):
         model = CourseEnrollmentUserProfile
         fields = ('enrollment', 'enrolled_email', 'enrolled_tpa_history', 'time_stamp')
 
+class CourseEnrollmentUserProfileFieldSerializer(CourseEnrollmentUserProfileSerializer):
+   
+    class Meta(CourseEnrollmentUserProfileSerializer.Meta):
+        fields = ('enrolled_email', 'enrolled_tpa_history', 'time_stamp')
+
+class CourseEnrollmentsWithUserProfileApiListSerializer(CourseEnrollmentsApiListSerializer):
+    """
+    Serializes CourseEnrollment model and returns a subset of fields returned
+    by the CourseEnrollmentsApiListSerializer.
+    """
+    user_profile = serializers.SerializerMethodField()
+
+    def get_user_profile(self, model):
+        """
+        Retrieve user profile associated with the enrollment.
+        """
+        user_profile = CourseEnrollmentUserProfile.get_enrollment_user_profile(model.username, model.course_overview.id)
+
+        return CourseEnrollmentUserProfileFieldSerializer(user_profile).data
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+    class Meta(CourseEnrollmentsApiListSerializer.Meta):
+        fields = CourseEnrollmentsApiListSerializer.Meta.fields + ('user_profile', )
 
 class ModeSerializer(serializers.Serializer):  # pylint: disable=abstract-method
     """Serializes a course's 'Mode' tuples
