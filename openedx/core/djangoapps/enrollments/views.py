@@ -49,6 +49,7 @@ from openedx.core.djangoapps.enrollments.serializers import (
     CourseEnrollmentAllowedSerializer,
     CourseEnrollmentUserProfileSerializer,
     CourseEnrollmentsApiListSerializer,
+    CourseEnrollmentsWithUserProfileApiListSerializer,
 )
 from openedx.core.djangoapps.user_api.accounts.permissions import CanRetireUser
 from openedx.core.djangoapps.user_api.models import UserRetirementStatus
@@ -1110,6 +1111,12 @@ class CourseEnrollmentsApiListView(DeveloperErrorViewMixin, ListAPIView):
             queryset = queryset.filter(user__email__in=emails)
         return queryset
 
+@can_disable_rate_limit
+class CourseEnrollmentsWithUserProfileApiListView(CourseEnrollmentsApiListView):
+    """
+    A view that add extended user profile to Enrollments Api List
+    """
+    serializer_class = CourseEnrollmentsWithUserProfileApiListSerializer
 
 class EnrollmentAllowedView(APIView):
     """
